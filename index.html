@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<!-- Mirrored from pesquisa-domengao.online/ by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 25 Aug 2025 23:48:34 GMT -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio do Manto - Nação Rubro Negra</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&amp;family=Barlow+Condensed:wght@400;500&amp;display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(0deg, #0a5828 0%, #0a3859 70%);
+            position: relative;
+        }
+        
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background-color: #0a3859;
+        }
+        
+        .content {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5% 5% 10% 5%;
+        }
+        
+        .title-container {
+            margin-top: 5vh;
+            text-align: center;
+        }
+        
+        .title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7), 0 0 20px rgba(255, 255, 255, 0.4);
+            margin-bottom: 15px;
+            animation: titleGlow 3s infinite;
+        }
+        
+        @keyframes titleGlow {
+            0%, 100% { 
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.7), 0 0 20px rgba(255, 255, 255, 0.4);
+            }
+            50% { 
+                text-shadow: 0 0 15px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.6), 0 0 40px rgba(255, 255, 255, 0.3);
+            }
+        }
+        
+        .subtitle {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: #b0b0b0;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            letter-spacing: 0.5px;
+        }
+        
+        .shield-container {
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(145deg, #0c7837 0%, #063e89 100%);
+            border-radius: 50%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            border: 4px solid rgba(255, 255, 255, 0.7);
+        }
+        
+        .emblem {
+            width: 45%;
+            height: 45%;
+            margin: 2.5%;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .emblem:nth-child(1) {
+            background: linear-gradient(135deg, #0d4b9e 0%, #063e89 100%);
+        }
+        
+        .emblem:nth-child(2) {
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+        }
+        
+        .emblem:nth-child(3) {
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+        }
+        
+        .emblem:nth-child(4) {
+            background: linear-gradient(135deg, #0c7837 0%, #084d22 100%);
+        }
+        
+        .emblem::after {
+            content: "";
+            position: absolute;
+            top: 25%;
+            left: 25%;
+            width: 50%;
+            height: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .start-button, .next-button, .option-button, .shop-button, .try-again-button {
+            padding: 15px 60px;
+            border-radius: 50px;
+            background: linear-gradient(145deg, #ff0000 0%, #c20000 100%);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5), 0 5px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            margin-bottom: 10vh;
+            position: relative;
+            animation: buttonPulse 2s infinite;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1.5px;
+            overflow: hidden;
+            z-index: 10;
+        }
+        
+        @keyframes buttonPulse {
+            0% {
+                box-shadow: 0 0 15px rgba(255, 0, 0, 0.5), 0 5px 15px rgba(0, 0, 0, 0.4);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(255, 0, 0, 0.8), 0 5px 15px rgba(0, 0, 0, 0.4);
+                transform: scale(1.05);
+            }
+            100% {
+                box-shadow: 0 0 15px rgba(255, 0, 0, 0.5), 0 5px 15px rgba(0, 0, 0, 0.4);
+                transform: scale(1);
+            }
+        }
+        
+        .start-button:hover, .next-button:hover, .option-button:hover, .shop-button:hover, .try-again-button:hover {
+            background: linear-gradient(145deg, #ff3030 0%, #e00000 100%);
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.7), 0 8px 20px rgba(0, 0, 0, 0.4);
+            transform: translateY(-3px);
+        }
+        
+        .start-button:active, .next-button:active, .option-button:active, .shop-button:active, .try-again-button:active {
+            transform: translateY(1px) scale(0.98);
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.6), 0 3px 10px rgba(0, 0, 0, 0.4);
+        }
+        
+        .start-button::before, .next-button::before, .option-button::before, .shop-button::before, .try-again-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .start-button:hover::before, .next-button:hover::before, .option-button:hover::before, .shop-button:hover::before, .try-again-button:hover::before {
+            left: 100%;
+            animation: shine 1.5s;
+        }
+        
+        @keyframes shine {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+        
+        .start-button::after, .next-button::after, .option-button::after, .shop-button::after, .try-again-button::after {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 60px;
+            background: transparent;
+            border: 2px solid rgba(255, 0, 0, 0.4);
+            animation: buttonGlow 2s infinite;
+            z-index: -2;
+        }
+        
+        @keyframes buttonGlow {
+            0%, 100% {
+                opacity: 0.4;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.08);
+            }
+        }
+        
+        .ball-icon {
+            display: inline-block;
+            margin-right: 10px;
+            font-size: 1.3rem;
+            animation: spin 3s infinite linear;
+        }
+        
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* Quiz specific styles */
+        .quiz-container {
+            width: 80%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: none;
+        }
+        
+        .start-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+        
+        .question {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.8rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .option-button {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            animation: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0;
+            width: 100%;
+        }
+        
+        .option-button.correct {
+            background: linear-gradient(145deg, #0c9e0c 0%, #067606 100%);
+            box-shadow: 0 0 20px rgba(12, 158, 12, 0.5);
+        }
+        
+        .option-button.incorrect {
+            background: linear-gradient(145deg, #9e0c0c 0%, #760606 100%);
+            box-shadow: 0 0 20px rgba(158, 12, 12, 0.5);
+        }
+        
+        .option-button.disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        .next-button, .try-again-button {
+            margin-top: 20px;
+            display: none;
+            margin: 0 auto;
+        }
+        
+        .congrats-container {
+            display: none;
+            text-align: center;
+            width: 80%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .congrats-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+        }
+        
+        .discount {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 0 0 20px rgba(255, 204, 0, 0.8);
+            margin-bottom: 20px;
+            font-family: 'Rajdhani', sans-serif;
+        }
+        
+        .congrats-message {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .urgency-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 107, 0, 0.5);
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.2);
+        }
+        
+        .timer-text {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.2rem;
+            color: #ffcc00;
+            margin-bottom: 10px;
+        }
+        
+        .timer {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.5rem;
+            color: #ff6b00;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 107, 0, 0.5);
+            animation: timerPulse 1s infinite;
+        }
+        
+        @keyframes timerPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .cupons-text {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.1rem;
+            color: white;
+            margin-top: 10px;
+        }
+        
+        .cupons-number {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            color: #ff6b00;
+            font-size: 1.3rem;
+        }
+        
+        .shop-button {
+            margin: 0 auto;
+            animation: none;
+        }
+        
+        .shop-button.urgent {
+            animation: urgentPulse 2s infinite;
+        }
+        
+        @keyframes urgentPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 20px rgba(255, 0, 0, 0.5), 0 5px 15px rgba(0, 0, 0, 0.4);
+            }
+            50% {
+                transform: scale(1.08);
+                box-shadow: 0 0 30px rgba(255, 0, 0, 0.8), 0 8px 20px rgba(0, 0, 0, 0.4);
+            }
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ffcc00 0%, #ff9500 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+        }
+        
+        .question-count {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.2rem;
+            color: #b0b0b0;
+            margin-bottom: 20px;
+        }
+        
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 250, 250, 0.98) 100%);
+            border-radius: 12px;
+            padding: 15px 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15), 0 0 50px rgba(255, 0, 0, 0.1);
+            max-width: 350px;
+            transform: translateY(-100px);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.5s ease;
+            opacity: 0;
+            z-index: 1000;
+            border: 1px solid rgba(255, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .notification-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+        
+        .notification-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(145deg, #ff0000 0%, #c20000 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .notification-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            animation: iconShine 3s infinite;
+        }
+        
+        @keyframes iconShine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+        
+        .notification-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+            z-index: 1;
+            position: relative;
+        }
+        
+        .notification-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            color: #333;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .notification-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .notification-product {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.95rem;
+            color: #c20000;
+            font-weight: 600;
+        }
+        
+        .notification-buyer {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .notification-time {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.75rem;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .shield-container {
+                width: 220px;
+                height: 220px;
+            }
+            
+            .start-button, .next-button, .option-button, .shop-button, .try-again-button {
+                padding: 12px 40px;
+                font-size: 1.3rem;
+            }
+            
+            .quiz-container, .congrats-container {
+                width: 90%;
+                padding: 20px;
+            }
+            
+            .question {
+                font-size: 1.5rem;
+            }
+            
+            .option-button {
+                font-size: 1rem;
+                padding: 10px 20px;
+            }
+            
+            .congrats-title {
+                font-size: 2.5rem;
+            }
+            
+            .discount {
+                font-size: 4rem;
+            }
+            
+            .congrats-message {
+                font-size: 1.3rem;
+            }
+            
+            .notification {
+                max-width: calc(100vw - 40px);
+                top: 10px;
+                left: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background">
+        <!-- Background placeholder -->
+    </div>
+    
+    <div class="content">
+        <img src="images/bk.png" 
+        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1;" 
+        alt="background">
+       
+        <div class="title-container">
+            <h1 class="title">DESAFIO DO MANTO</h1>
+            <p class="subtitle">Mostre que é raiz, ganhe como um campeão.</p>
+        </div>
+      
+        
+    <script
+  src="../cdn.utmify.com.br/scripts/utms/latest.js"
+  data-utmify-prevent-xcod-sck
+  data-utmify-prevent-subids
+  async
+  defer
+></script>
+        <script>
+  window.pixelId = "68128a9da0f4d2725e69b8ed";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "../cdn.utmify.com.br/scripts/pixel/pixel.js");
+  document.head.appendChild(a);
+</script>
+
+
+
+        <!-- Start Screen -->
+        <div class="start-screen">
+            <img src="images/logo.png" 
+                alt="Logo do Desafio do Manto" 
+                style="max-width: 30%; height: auto;">
+            
+            <button class="start-button" id="start-btn">
+                <span class="ball-icon">⚽</span>COMEÇAR
+            </button>
+        </div>
+        
+        <!-- Quiz Container -->
+        <div class="quiz-container" id="quiz-container">
+            <div class="question-count" id="question-count">Pergunta 1/5</div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            
+            <div class="question" id="question">Quais são as cores tradicionais do Flamengo?</div>
+            
+            <div class="options-container" id="options-container">
+                <!-- Options will be inserted here by JavaScript -->
+            </div>
+            
+            <button class="next-button" id="next-btn">
+                <span class="ball-icon">⚽</span>PRÓXIMA
+            </button>
+            
+            <button class="try-again-button" id="try-again-btn">
+                <span class="ball-icon">⚽</span>TENTAR NOVAMENTE
+            </button>
+        </div>
+        
+        <!-- Congratulations Container -->
+        <div class="congrats-container" id="congrats-container">
+            <h2 class="congrats-title">PARABÉNS!</h2>
+            <p class="congrats-message">Você completou o desafio e ganhou 75% de desconto na nossa loja!</p>    
+            <div class="discount">75% OFF</div>
+            
+            <div class="urgency-container">
+                <p class="timer-text">Sua oferta expira em:</p>
+                <div class="timer" id="countdown-timer">10:00</div>
+                <p class="cupons-text"><span class="cupons-number" id="cupons-count">44</span> cupons restantes com este desconto!</p>
+            </div>
+            
+            <button class="shop-button urgent" id="shop-btn">
+                <span class="ball-icon">⚽</span>IR PARA A LOJA
+            </button>
+        </div>
+    </div>
+    
+    <!-- Notification Container -->
+    <div class="notification" id="notification">
+        <div class="notification-header">
+            <div class="notification-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 7h-3V6a4 4 0 0 0-8 0v1H5a1 1 0 0 0-1 1v11a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V8a1 1 0 0 0-1-1zM10 6a2 2 0 0 1 4 0v1h-4V6zm8 13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V9h2v1a1 1 0 0 0 2 0V9h4v1a1 1 0 0 0 2 0V9h2v10z"/>
+                    <circle cx="9" cy="13" r="1" fill="white" opacity="0.8"/>
+                    <circle cx="15" cy="13" r="1" fill="white" opacity="0.8"/>
+                    <path d="M12 17c1.5 0 2.5-.5 3-1.5" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+                </svg>
+            </div>
+            <div class="notification-title">Nova Compra!</div>
+        </div>
+        <div class="notification-content">
+            <div class="notification-product" id="notification-product"></div>
+            <div class="notification-buyer" id="notification-buyer"></div>
+            <div class="notification-time" id="notification-time"></div>
+        </div>
+    </div>
+    
+    <script>
+        // Quiz Questions - Todas sobre o Flamengo (Perguntas Fáceis)
+        const questions = [
+            {
+                question: "Qual camisa é conhecida como 'Manto Sagrado'?",
+                options: [
+                    "FLAMENGO", 
+                    "CORINTHIANS", 
+                    "SANTOS", 
+                    "FLUMINENSE"
+                ],
+                answer: 0
+            },
+            {
+                question: "Qual é o apelido mais famoso do Flamengo?",
+                options: [
+                    "Tricolor", 
+                    "Mengão", 
+                    "Gigante", 
+                    "Leão"
+                ],
+                answer: 1
+            },
+            {
+                question: "Qual é a cor do uniforme principal do Flamengo?",
+                options: [
+                    "Azul e Branco", 
+                    "Verde e Amarelo", 
+                    "Preto e Vermelho", 
+                    "Branco e Roxo"
+                ],
+                answer: 2
+            },
+            {
+                question: "Em que ano o Flamengo foi fundado?",
+                options: [
+                    "1905", 
+                    "1895", 
+                    "1920", 
+                    "1912"
+                ],
+                answer: 1
+            },
+            {
+                question: "Qual estádio é mais associado ao Flamengo?",
+                options: [
+                    "maracanã", 
+                    "arena da baixada", 
+                    "mineirão", 
+                    "morumbi"
+                ],
+                answer: 0
+            }
+        ];
+        
+        // Elements
+        const startScreen = document.querySelector('.start-screen');
+        const quizContainer = document.getElementById('quiz-container');
+        const congratsContainer = document.getElementById('congrats-container');
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const tryAgainBtn = document.getElementById('try-again-btn');
+        const shopBtn = document.getElementById('shop-btn');
+        const questionEl = document.getElementById('question');
+        const optionsContainer = document.getElementById('options-container');
+        const questionCountEl = document.getElementById('question-count');
+        const progressBar = document.getElementById('progress-bar');
+        
+        // Variables
+        let currentQuestion = 0;
+        let score = 0;
+        let quizOver = false;
+        
+        // Start Quiz
+        startBtn.addEventListener('click', startQuiz);
+        
+        function startQuiz() {
+            startScreen.style.display = 'none';
+            quizContainer.style.display = 'block';
+            loadQuestion();
+        }
+        
+        // Load Question
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            questionCountEl.textContent = `Pergunta ${currentQuestion + 1}/${questions.length}`;
+            progressBar.style.width = `${((currentQuestion) / questions.length) * 100}%`;
+            
+            questionEl.textContent = question.question;
+            
+            // Clear previous options
+            optionsContainer.innerHTML = '';
+            
+            // Add options
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.classList.add('option-button');
+                button.textContent = option;
+                button.setAttribute('data-index', index);
+                button.addEventListener('click', checkAnswer);
+                optionsContainer.appendChild(button);
+            });
+            
+            // Hide buttons
+            nextBtn.style.display = 'none';
+            tryAgainBtn.style.display = 'none';
+        }
+        
+        // Check Answer
+        function checkAnswer(e) {
+            if (quizOver) return;
+            
+            const selectedOption = e.target;
+            const selectedAnswer = parseInt(selectedOption.getAttribute('data-index'));
+            const correctAnswer = questions[currentQuestion].answer;
+            
+            // Disable all options
+            const allOptions = document.querySelectorAll('.option-button');
+            allOptions.forEach(option => {
+                option.classList.add('disabled');
+                option.removeEventListener('click', checkAnswer);
+            });
+            
+            // Check if answer is correct
+            if (selectedAnswer === correctAnswer) {
+                selectedOption.classList.add('correct');
+                score++;
+                
+                // Show next button
+                nextBtn.style.display = 'block';
+            } else {
+                selectedOption.classList.add('incorrect');
+                // Highlight correct answer
+                allOptions[correctAnswer].classList.add('correct');
+                
+                // Show try again button
+                tryAgainBtn.style.display = 'block';
+            }
+        }
+        
+        // Next Question
+        nextBtn.addEventListener('click', () => {
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showCongratulations();
+            }
+        });
+        
+        // Try Again
+        tryAgainBtn.addEventListener('click', () => {
+            loadQuestion();
+        });
+        
+        // Show Congratulations
+        function showCongratulations() {
+            quizContainer.style.display = 'none';
+            congratsContainer.style.display = 'block';
+            startCountdown();
+            startCuponsCountdown();
+        }
+        
+        // Countdown timer
+        function startCountdown() {
+            let minutes = 10;
+            let seconds = 0;
+            const timerEl = document.getElementById('countdown-timer');
+            
+            const countdownInterval = setInterval(() => {
+                seconds--;
+                if (seconds < 0) {
+                    minutes--;
+                    seconds = 59;
+                }
+                
+                if (minutes < 0) {
+                    clearInterval(countdownInterval);
+                    timerEl.textContent = '00:00';
+                    timerEl.style.color = '#ff0000';
+                    return;
+                }
+                
+                const formattedTime = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                timerEl.textContent = formattedTime;
+                
+                // Change color when less than 2 minutes
+                if (minutes < 2) {
+                    timerEl.style.color = '#ff0000';
+                }
+            }, 1000);
+        }
+        
+        // Cupons countdown
+        function startCuponsCountdown() {
+            let cupons = 44;
+            const cuponsEl = document.getElementById('cupons-count');
+            
+            const cuponsInterval = setInterval(() => {
+                if (cupons > 5) {
+                    const decrease = Math.random() < 0.3 ? 1 : 0; // 30% chance to decrease
+                    cupons -= decrease;
+                    cuponsEl.textContent = cupons;
+                    
+                    // Change color when less than 10
+                    if (cupons < 10) {
+                        cuponsEl.style.color = '#ff0000';
+                        cuponsEl.style.fontSize = '1.5rem';
+                    }
+                } else {
+                    clearInterval(cuponsInterval);
+                }
+            }, 3000); // Check every 3 seconds
+        }
+        
+        // Shop Button - Redirecionamento atualizado
+        shopBtn.addEventListener('click', () => {
+            // Redirect to the specified shop URL
+            window.location.href = "camisa.html";
+        });
+        
+        // Notification System
+        const products = [
+            "Manto Flamengo Authentic Jogo 1 Adidas 2025",
+            "Manto Flamengo Jogo 2 Adidas 2025",
+            "Manto Flamengo Manga Longa Jogo 1 Adidas 2025",
+            "Regata Flamengo Jogo 1 Adidas 2025",
+            "Camisa Flamengo Feminina Jogo 3 Adidas 2021"
+        ];
+        
+        const firstNames = [
+            "João", "Maria", "Pedro", "Ana", "Carlos", "Juliana", "Lucas", "Beatriz", 
+            "Gabriel", "Larissa", "Rafael", "Camila", "Bruno", "Amanda", "Thiago", "Patricia",
+            "Diego", "Fernanda", "Rodrigo", "Mariana", "André", "Carolina", "Felipe", "Natália"
+        ];
+        
+        const lastNameInitials = ["S.", "O.", "C.", "M.", "A.", "F.", "R.", "L.", "P.", "G.", "B.", "N."];
+        
+        const cities = [
+            "Rio de Janeiro, RJ", "São Paulo, SP", "Belo Horizonte, MG", "Salvador, BA",
+            "Fortaleza, CE", "Brasília, DF", "Curitiba, PR", "Recife, PE",
+            "Porto Alegre, RS", "Manaus, AM", "Belém, PA", "Goiânia, GO",
+            "Guarulhos, SP", "Campinas, SP", "Santos, SP", "Niterói, RJ",
+            "Vitória, ES", "Natal, RN", "Campo Grande, MS", "Maceió, AL"
+        ];
+        
+        const timeAgo = [
+            "Agora mesmo", "Há 1 minuto", "Há 2 minutos", "Há 3 minutos", 
+            "Há 4 minutos", "Há 5 minutos"
+        ];
+        
+        // Track product appearances
+        const productCount = {};
+        products.forEach(p => productCount[p] = 0);
+        
+        function getRandomItem(array) {
+            return array[Math.floor(Math.random() * array.length)];
+        }
+        
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            const titleEl = document.querySelector('.notification-title');
+            const iconEl = document.querySelector('.notification-icon');
+            const productEl = document.getElementById('notification-product');
+            const buyerEl = document.getElementById('notification-buyer');
+            const timeEl = document.getElementById('notification-time');
+            
+            // Random product
+            const product = getRandomItem(products);
+            productCount[product]++;
+            
+            // Check if product appeared more than 2 times
+            const isRunningOut = productCount[product] > 2;
+            
+            if (isRunningOut) {
+                // Running out notification
+                titleEl.textContent = '⚠️ Estoque Limitado!';
+                iconEl.style.background = 'linear-gradient(145deg, #ff6b00 0%, #ff9500 100%)';
+                iconEl.style.boxShadow = '0 4px 15px rgba(255, 107, 0, 0.3)';
+                productEl.textContent = product;
+                productEl.style.color = '#ff6b00';
+                buyerEl.textContent = 'Últimas unidades disponíveis!';
+                buyerEl.style.color = '#ff6b00';
+                buyerEl.style.fontWeight = '700';
+                timeEl.textContent = 'Se esgotando rapidamente';
+                timeEl.style.color = '#ff6b00';
+            } else {
+                // Normal purchase notification
+                titleEl.textContent = 'Nova Compra!';
+                iconEl.style.background = 'linear-gradient(145deg, #ff0000 0%, #c20000 100%)';
+                iconEl.style.boxShadow = '0 4px 15px rgba(255, 0, 0, 0.3)';
+                
+                const firstName = getRandomItem(firstNames);
+                const lastInitial = getRandomItem(lastNameInitials);
+                const city = getRandomItem(cities);
+                const time = getRandomItem(timeAgo);
+                
+                productEl.textContent = product;
+                productEl.style.color = '#c20000';
+                buyerEl.textContent = `${firstName} ${lastInitial} - ${city}`;
+                buyerEl.style.color = '#666';
+                buyerEl.style.fontWeight = '400';
+                timeEl.textContent = time;
+                timeEl.style.color = '#999';
+            }
+            
+            // Show notification
+            notification.classList.add('show');
+            
+            // Hide notification after 4 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+        
+        // Start showing notifications after 5 seconds
+        setTimeout(() => {
+            showNotification();
+            // Then show a notification every 5 seconds
+            setInterval(showNotification, 5000);
+        }, 5000);
+    </script>
+</body>
+
+<!-- Mirrored from pesquisa-domengao.online/ by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 25 Aug 2025 23:48:36 GMT -->
+</html>
